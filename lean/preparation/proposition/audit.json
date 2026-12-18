@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At B = 0 the third arm must be positive. The inequalities permit ell = k for some witnesses and impose no extra order on these two arm lengths.",
+      "clause": "unbounded-arm",
+      "conclusion": "For that one k the admissible third-arm lengths form an unbounded subset of the positive integers.",
+      "definitions": "The natural-number binders cover exactly the stated integer domains under k > 1, B ≥ 0 and ell > B.",
+      "dependencies": "Section 6 p. 28 asks whether ell can be large for k > 1. Both translations expressly adopt the fixed-k, unbounded-ell interpretation.",
+      "hypotheses": "The fixed second arm has at least two vertices. The third arm must be strictly longer than the supplied bound.",
+      "nonvacuity": "The prior theorem supplies k = 4 and ell = 20B + 7. The difference ell − B = 19B + 7 is strictly positive for every bound.",
+      "quantifiers": "A single k is chosen before all bounds. For each nonnegative B a possibly different ell is chosen before either the alphabet or the labelings.",
+      "scope_and_credit": "Dailly and Lehtilä posed the question. The Trureturing progression gives witnesses throughout the quantified range. Theorem 26's examples with equal arms leave this existence claim open in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one arm has only its endpoint, one edge from the center. Equal lengths keep distinct arm vertex sets and allow the corresponding arm interchange.",
+      "clause": "subdivided-star",
+      "conclusion": "This construction has 1 + 1 + k + ell vertices and realizes S₁,ₖ,ℓ up to graph isomorphism. Arm vertices and the center are counted separately.",
+      "definitions": "The graph attaches the index-zero endpoint of each arm to the center and joins consecutive indices within each arm. The vector on Target.lean line 43 is ![1, k, ell].",
+      "dependencies": "Section 1.3 p. 4 specifies paths with the indicated numbers of vertices attached to a distinct center. The pinned SpiderIncidence definitions use the same vertex and adjacency rules.",
+      "hypotheses": "The three entries 1, k and ell are all positive under the enclosing inequalities. The graph is simple and connected, as in §1.3.",
+      "nonvacuity": "At the smallest admissible k = 2 and ell = 1 the construction has five vertices. From any arm vertex successive decrements reach its first vertex and then the center.",
+      "quantifiers": "Fin 3 indexes exactly three arms. For arm a there is one vertex at each index j below lengths a, with a separate vertex for the center.",
+      "scope_and_credit": "The English assumptions describe paths attached to a center. The Chinese assumptions explicitly state that each path attaches by one endpoint. The graph definition follows the paper's subdivided-star convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary alphabet q = 2 is included. The empty and one-symbol cases are outside the stated alphabet convention.",
+      "clause": "finite-alphabet",
+      "conclusion": "A color-preserving automorphism for the recoded labelings also preserves the original labels because the chosen symbol bijection is injective.",
+      "definitions": "A finite alphabet of cardinality q can be put in bijection with Fin q. Applying that bijection to the labels reindexes the count vectors and preserves their equality.",
+      "dependencies": "The introduction p. 1 and Definition 1 p. 3 fix alphabets of size at least two. The paper uses k for alphabet size in Definition 1, while the target uses q there.",
+      "hypotheses": "The lower bound is inclusive. The requirement is on the available symbols and allows some of those symbols to be absent from either labeling.",
+      "nonvacuity": "Fin 2 contains two symbols, and both constant and nonconstant labelings exist on every admissible graph.",
+      "quantifiers": "All alphabet cardinalities q ≥ 2 are considered on each selected graph. Both labelings use the same Fin q as their codomain.",
+      "scope_and_credit": "The English and Chinese statements both quantify all finite alphabets of size at least two. The prior theorem takes any symbol type and can be specialized to each Fin q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair can consist of the same labeling or distinct labelings. Symbols can repeat across vertices and across arms.",
+      "clause": "common-graph-labelings",
+      "conclusion": "Equal observations compare labelings of the known graph, so the required labeled isomorphism has that graph as both its source and its destination.",
+      "definitions": "Each labeling assigns one available symbol to every vertex. Observations for the two functions use one and the same edge relation.",
+      "dependencies": "Definition 2 p. 3 compares (G, λ₁) and (G, λ₂) on a fixed G. The Chinese assumptions also state this common-graph condition explicitly.",
+      "hypotheses": "There is no injectivity or surjectivity condition on the labeling functions. The same graph and alphabet are fixed before both are chosen.",
+      "nonvacuity": "With q = 2, the everywhere-zero function is a legitimate labeling. Pairing it with itself gives equal observations and the identity isomorphism.",
+      "quantifiers": "For each graph and alphabet, the implication is required for every ordered pair of total vertex-labeling functions with that common domain and codomain.",
+      "scope_and_credit": "Both translations preserve the reconstruction problem for the labeling of a known graph. No identification between graphs with different shape is being sought.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1 every singleton enters. At t = N exactly the whole connected graph enters. The indexing excludes t = 0 and all sizes above N.",
+      "clause": "connected-induced-sets-by-size",
+      "conclusion": "The selected sets are exactly the paper's collection of connected induced t-vertex subgraphs. Each admissible vertex set supplies one outer summand.",
+      "definitions": "Finset.univ on Finset V enumerates every vertex set once. The filter selects precisely those of the indexed size whose induced graph is connected.",
+      "dependencies": "The powerset Fintype instance supplies the finite vertex-set enumeration. SimpleGraph.induce and Connected supply the edge and connectivity semantics in Definition 1.",
+      "hypotheses": "A set U determines all edges of G with endpoints in U. Connectivity is tested on that induced graph, and labels play no part in the filter.",
+      "nonvacuity": "Every size from 1 through N occurs. Starting with the center and adding vertices outward along the arms obtains a connected induced set after each addition.",
+      "quantifiers": "Writing N for the vertex count, i ranges over Fin N so i.val + 1 takes each integer from 1 through N exactly once.",
+      "scope_and_credit": "The supplied English and Chinese assumptions both restrict the observations to nonempty connected induced sets and specify the full inclusive size range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A symbol unused by a labeling has zero in every row. At size two, each vertex contributes its degree to its own symbol coordinate, in agreement with Lemma 4.",
+      "clause": "exact-symbol-count",
+      "conclusion": "The result is Definition 1's exact coordinate nᵗₛ. For this star, sets through the center are triples of arm prefixes with lengths summing to t − 1. Sets avoiding the center are contiguous intervals of length t in one arm.",
+      "definitions": "The inner indicator contributes one exactly when the vertex carries s. Its sum is the cardinality of {v ∈ U | label(v) = s}. The outer sum adds these natural counts with full multiplicity.",
+      "dependencies": "Target.lean lines 39–42 and pinned SumComposition.lean lines 155–169 use the same finite summation and indicator. Definition 1 identifies the summands as symbol multiplicities.",
+      "hypotheses": "Both quantifiers are over finite sets. Distinct vertex sets having identical compositions still each contribute, and overlapping sets count their common vertices once per set.",
+      "nonvacuity": "For S₁,₄,₇ given a constant label s, the s-count is 13 at size 1, 24 at size 2 and 13 at size 13. The tree has 12 edges and one connected set of full size.",
+      "quantifiers": "For every size i.val + 1 and symbol s, the nested sum visits every admissible U and all vertices in that U.",
+      "scope_and_credit": "The English vector 'counts each symbol' and the Chinese '按字母表索引的计数向量' are the same count data as the paper's t-sum composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family includes the whole-graph composition at the final size and the total frequency of each symbol at size one. The intervening rows remain independently available.",
+      "clause": "equality-of-size-profiles",
+      "conclusion": "The implication starts from equality of the specified observations. Equality of the ordinary composition multiset used in 3257 implies this premise, which in turn implies equality of the single total.",
+      "definitions": "The observation is the family (Sₜ) indexed by size. Definition 1 also defines the multiset M with the individual compositions and the total S obtained by adding the rows Sₜ.",
+      "dependencies": "Theorem 21's proof uses S₂ and S₃ separately and subtracts Sₚ₊ᵢ₊₁ from Sₚ₊ᵢ in Claim 21.1. The ability to address separate rows is essential to that use of the data.",
+      "hypotheses": "The hypothesis equates the two vectors at each shared size. It preserves the size index and sums the compositions within each row.",
+      "nonvacuity": "An identical pair has equal profiles. On any admissible graph two constants of different symbols already have different size-one rows, so the observation distinguishes some pairs directly.",
+      "quantifiers": "Equality of the function values is equivalent to equality for every size and every symbol by pointwise evaluation and function extensionality.",
+      "scope_and_credit": "Section 6 says '(sum)-reconstructable'. This record adopts the per-size sum queries in Theorem 21's proof. The cited Trureturing theorem has exactly that premise and supplies no implication from equality of the collapsed total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity witnesses the conclusion when the functions agree pointwise. When arms of equal length occur, a graph automorphism may exchange them if it carries the first labeling to the second.",
+      "clause": "label-preserving-automorphism",
+      "conclusion": "The labeled graphs are isomorphic, exactly as in the contrapositive reconstruction formulation of Definition 2 when its observation is taken to be the family of size queries.",
+      "definitions": "An isomorphism from the graph to itself is a vertex bijection preserving adjacency in both directions. The equation compares the original symbol at v to that at its image.",
+      "dependencies": "Definition 2 and §1.3 justify working up to labeled isomorphism. The pinned injectivity result identifies the functions directly by evaluating the difference indicator at the label of each vertex.",
+      "hypotheses": "The graph and alphabet are shared, and the observations agree. The witness acts on vertices while the symbols retain their identities.",
+      "nonvacuity": "The cited theorem forces agreement at every vertex for k = 4 and ell = 20m + 7, so the identity graph isomorphism gives the required conclusion for all pairs there.",
+      "quantifiers": "For each equal-profile pair, an automorphism may depend on that pair. Its label equality must hold for every vertex.",
+      "scope_and_credit": "The original reconstruction equivalence is due to Dailly and Lehtilä. The later Trureturing theorem is stronger on its witness family because it recovers the labeling on the fixed indexed vertex set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27cf9f0cc48ad12ce7b03935ba6183f3779df7fe9f646bdd63507127c3263bb1",
+  "repository": "lean4human/L4H-20261218-011500-504C-SubdividedStarReconstructionFromSumsBySize",
+  "reviewer_operation": "site-review-DsvqcVRpfQlCkNpyHvuEdCBrVzikUvZK9hDEkzmiqFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6, printed p. 28 identifies the graph S₁,ₖ,ℓ, the restriction k > 1, reconstruction, and large ell. The quantifier and graph clauses cover the fixed-k unbounded-ell interpretation and §1.3's graph. The alphabet, common graph and automorphism clauses cover the alphabet convention of Definition 1 and the labeled isomorphism in Definition 2. The three observation clauses cover every connected induced vertex set at each size 1 through the graph order, the exact symbol counts with their multiplicities, and equality of the resulting indexed family. Theorem 21's proof supplies the operational reading through distinct S₂, S₃ and other indexed queries. Equal-arm obstructions and the k = 1 result do not settle this existential family in the source. The English frozen text and the Chinese translation on the same admin revision agree on every one of these conditions. The `open-as-of` reference records the 2025-03-31 preprint and its proposers. The pinned `prior-solution` reference gives the stronger pointwise injectivity result on S₁,₄,₂₀ₘ₊₇ and covers the entire bound quantifier of 504C. In the prior proof, equal natural-number counts yield zero weighted sums for integer differences of label indicators. Rows for the full graph, edges and connected one-vertex deletions determine the center difference. The incidence polynomial and bounded integer kernel determine the arm differences. Taking the symbol at each vertex gives pointwise equality, so the identity is the required automorphism.",
+  "source_digest": "e625791f8c81fecaf39fcaee6108d1319e12da286e3e2495b9cc9358ac092916",
+  "target_id": "proposition"
+}
