@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property?",
+      "id": "unbounded-arm",
+      "lean_fragment": "∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $S_{1,k,\\ell}$ is a center joined to three paths with $1$, $k$ and $\\ell$ vertices.",
+      "id": "subdivided-star",
+      "lean_fragment": "let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite alphabet $\\Sigma$ with at least two symbols",
+      "id": "finite-alphabet",
+      "lean_fragment": "∀ q : ℕ, 2 ≤ q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two labelings are on the same fixed graph.",
+      "id": "common-graph-labelings",
+      "lean_fragment": "∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $t$ between $1$ and the order of the graph, sum the composition vectors of all such sets $U$ of size $t$.",
+      "id": "connected-induced-sets-by-size",
+      "lean_fragment": "let sizeProfile {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) :\n      Fin (Fintype.card V) → Symbol → ℕ := by\n    classical\n    exact fun i symbol =>\n      ∑ U ∈ Finset.univ.filter\n        (fun U : Finset V => U.card = i.val + 1 ∧ (G.induce (U : Set V)).Connected),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty connected induced subset $U$, its composition is the vector indexed by the alphabet that counts each symbol on $U$.",
+      "id": "exact-symbol-count",
+      "lean_fragment": "∑ U ∈ Finset.univ.filter\n        (fun U : Finset V => U.card = i.val + 1 ∧ (G.induce (U : Set V)).Connected),\n        ∑ v ∈ U, if label v = symbol then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the same sum of compositions at each subgraph size",
+      "id": "equality-of-size-profiles",
+      "lean_fragment": "sizeProfile (spider (lengths k ell)) label₁ =\n        sizeProfile (spider (lengths k ell)) label₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a label-preserving automorphism of $G$.",
+      "id": "label-preserving-automorphism",
+      "lean_fragment": "∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45a150ab9d01d87c9a239c4aead4445d3cd7ef98",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the sizewise reading as a closed Lean proposition. It asks whether all labelings of a graph from an unbounded family are determined up to a graph automorphism by the exact symbol counts summed over connected induced subgraphs at each size.",
+      "credit": "Antoine Dailly and Tuomo Lehtilä posed this question in Section 6 of their first arXiv version, on printed page 28. Trureturing proved reconstruction from the size-indexed sums for second arm length four and third arm lengths given by seven plus any nonnegative multiple of twenty.",
+      "motivation": "The paper asks whether subdivided stars with one short arm, a fixed second arm longer than one, and an unbounded third arm can be used for labeling reconstruction. Its earlier reconstruction argument illustrates how separate sums by subgraph size retain information about where symbols occur.",
+      "statement": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property? Let $G=S_{1,k,\\ell}$. For every finite alphabet $\\Sigma$ with at least two symbols, any two vertex labelings with the same sum of compositions at each subgraph size admit a label-preserving automorphism of $G$.",
+      "title": "Reconstructing a subdivided star from composition sums at every size"
+    },
+    "zh": {
+      "contribution": "这道题把按大小分别求和的读法写成闭合的 Lean 命题。对每种大小，将所有连通诱导顶点集的成分向量相加，再问这些数据能否在一个第三臂长度无界的细分星族上将每种标记确定到保标记自同构。",
+      "credit": "Antoine Dailly 与 Tuomo Lehtilä 在论文第一版第六节印刷页第二十八页提出此问。Trureturing 证明第二臂长为四且第三臂长为七加二十的任意非负整数倍时，可以从按大小分别记录的成分总和重构。",
+      "motivation": "原论文先研究了有两条短臂的细分星，再问固定一条大于一的第二臂后，第三臂还能否无界地增长，同时保持可重构性。定理 21 的证明说明，按大小分别查询成分向量之和可以帮助确定符号的位置。",
+      "statement": "是否存在整数 $k>1$，使得对每个整数 $B\\ge 0$，都有整数 $\\ell>B$ 满足以下性质？设 $G=S_{1,k,\\ell}$。对任意至少有两个符号的有限字母表 $\\Sigma$，如果两种顶点标记在每个子图大小上的成分向量之和相同，它们就能通过 $G$ 的一个保标记自同构对应。",
+      "title": "用各尺寸成分之和重构有任意长臂的细分星"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-011500-504C-SubdividedStarReconstructionFromSumsBySize",
+  "review_scope": {
+    "boundary_cases": "The bound may be zero, k starts at 2, the third arm is positive, and q starts at 2. Equal-length arms may occur in the quantified graph class. Size one and the full size are both observed, and an unused symbol contributes zero.",
+    "correspondence": {
+      "conclusion": "There is a graph automorphism e of the common subdivided star with label₁(v) = label₂(e(v)) for every vertex v.",
+      "correspondence": "Natural-number inequalities capture the stated integer ranges, Fin q represents an alphabet of cardinality q, Fin N shifted by one indexes the N relevant sizes, and a SimpleGraph.Iso from the spider to itself represents precisely the permitted relabeling of vertices.",
+      "definitions": "The center-and-arms construction follows §1.3. Definition 1 gives each shape's size-t observation as the coordinatewise sum of label multiplicities over every connected induced t-vertex subgraph.",
+      "hypotheses": "There is one integer k > 1 for all nonnegative bounds B, an integer ell > B for each B, and then an arbitrary finite alphabet with at least two symbols and two total labelings on the same graph. The implication assumes equality of every size and symbol coordinate.",
+      "reviewer": "site-review-DsvqcVRpfQlCkNpyHvuEdCBrVzikUvZK9hDEkzmiqFU",
+      "scope": "The scope is 504C, the sizewise sum interpretation of the paper's question. The ordinary composition multiset in 3257, and the single aggregate S in Definition 1, are different data from the family (Sₜ).",
+      "source_statement": "Dailly and Lehtilä's question in §6, printed p. 28, asks whether some S₁,ₖ,ℓ with k > 1 is (sum)-reconstructable when ell can be large. Theorem 21's proof supplies the separately indexed observation and the two published statements make the unboundedness quantifiers explicit."
+    },
+    "dependencies": "The target uses Mathlib's finite graph and finset definitions. The cited prior proof uses the same spider and counts, with SpiderIncidence for connected-set incidence polynomials and PolynomialKernel for the bounded integer weight argument.",
+    "domains": "The graph has one center and three paths of lengths 1, k and ell in vertices excluding the center. The labels are arbitrary functions into the shared alphabet. Every input vertex set is finite, and the recorded coordinates are exact natural numbers.",
+    "nonvacuity": "The progression ell = 20B + 7 is admissible for every B with k = 4. Binary labelings exist on these nonempty graphs, every size has connected induced sets, and identical labelings satisfy the antecedent.",
+    "preparer": "site-publication-45a150ab9d01d87c9a239c4aead4445d3cd7ef98",
+    "reviewer": "site-review-DsvqcVRpfQlCkNpyHvuEdCBrVzikUvZK9hDEkzmiqFU",
+    "source_sha256": "e625791f8c81fecaf39fcaee6108d1319e12da286e3e2495b9cc9358ac092916",
+    "target_digest": "5b3a7ffd7645538707c9c6cb5ceb1626dcafa53e92d1b6511eea0f9ef4f1aaf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antoine Dailly",
+      "Tuomo Lehtilä"
+    ],
+    "locator": "Section 6, printed p. 28, the sum reconstruction question, read using the size-indexed observations in the proof of Theorem 21.",
+    "path": "README.md",
+    "prior_credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proves injectivity of the family of size-indexed composition sums for all finite alphabets and every third arm length seven plus a nonnegative multiple of twenty, with second arm length four.",
+    "revision": "45a150ab9d01d87c9a239c4aead4445d3cd7ef98",
+    "sha256": "e625791f8c81fecaf39fcaee6108d1319e12da286e3e2495b9cc9358ac092916"
+  },
+  "source_digest": "e625791f8c81fecaf39fcaee6108d1319e12da286e3e2495b9cc9358ac092916",
+  "sources": {
+    "README.md": {
+      "sha256": "e625791f8c81fecaf39fcaee6108d1319e12da286e3e2495b9cc9358ac092916"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Fintype.Option\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\n/-- The size-indexed sum reading of Dailly and Lehtilä, §6, p. 28. -/\ndef wishpool_target_prop : Prop :=\n  -- The center is `none`. Each arm is indexed by distance from the center minus one.\n  let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)\n      symm := by\n        constructor\n        intro u v h\n        cases u <;> cases v\n        · exact h\n        · exact h\n        · exact h\n        · exact ⟨h.1.symm, h.2.symm⟩\n      loopless := by\n        constructor\n        intro u h\n        obtain _ | ⟨a, j⟩ := u\n        · exact h\n        · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h\n          omega }\n  -- Sum one symbol coordinate over the connected induced sets of each size.\n  let sizeProfile {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) :\n      Fin (Fintype.card V) → Symbol → ℕ := by\n    classical\n    exact fun i symbol =>\n      ∑ U ∈ Finset.univ.filter\n        (fun U : Finset V => U.card = i.val + 1 ∧ (G.induce (U : Set V)).Connected),\n        ∑ v ∈ U, if label v = symbol then 1 else 0\n  let lengths (k ell : ℕ) : Fin 3 → ℕ := ![1, k, ell]\n  ∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧\n    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,\n      sizeProfile (spider (lengths k ell)) label₁ =\n        sizeProfile (spider (lengths k ell)) label₂ →\n      ∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)\n",
+    "state": "preparing",
+    "target_digest": "5b3a7ffd7645538707c9c6cb5ceb1626dcafa53e92d1b6511eea0f9ef4f1aaf5"
+  },
+  "target_id": "proposition"
+}
